@@ -12,6 +12,8 @@ Available agent-doc topics:
   hooks        Scenario lifecycle hooks: hooks.clj registry, @hook= tags, ordering, failure semantics.
   lifecycle    Two-phase run model: plan guarantees, the execution weave, failure semantics by stage, parallelism.
   exit-codes   Exit-code decision procedure: the ladder table, per-exit imperatives, the classification razor.
+  denials      Derived denials: expectations.edn, sessions and landmarks, refusal signatures (short and long form, the guard), how a visit is named, vacuous checks, the console result, the three report surfaces, the skip flag.
+  denials-record The derived-denials :matrix record: every key, every value it may take, what each means, which combinations occur, how it grows.
   sieve        Vocabulary bootstrap and proposal reconciliation workflow.
   examples     Generated worked examples: config, glossaries, intents, features, setup.clj.
   builtins     Generated reference: built-in verbs, frames, step patterns, adapters.

@@ -1,4 +1,4 @@
-ERROR
+FAILED
 Removing the last item marks that item removed
 <s>
 PASSED
@@ -10,16 +10,17 @@ Then :user/shopper should see 3 Cart.items[*] elements
 PASSED
 When :user/shopper clicks Cart.items[-1].remove
 <s>
-ERROR
+FAILED
 Then :user/shopper should see Cart.items[-1].status with text 'removed'
 <s>
-26 polls
+27 polls
 clojure.lang.ExceptionInfo
+class: assertion — the app answered; the answer missed the expectation
 Timed out after <ms> (deadline 3000ms via default, interval 100ms) — :user/shopper should see Cart.items[-1].status with text 'removed'. Last error: Expected element text to contain 'removed' but was 'in cart'
 screenshot
 attachments/removing-the-last-item-marks-that-item-removed/failure-screenshot-web-shopper.png
 via capture policy
-29.1 KB
+29.2 KB
 console
 attachments/removing-the-last-item-marks-that-item-removed/console-web-shopper.log
 via capture policy

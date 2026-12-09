@@ -1,6 +1,6 @@
 # Orientation
 
-Project checks: ok · fingerprint: b89f021d3515184d5edee7c7b4455be7920bd72c53624ea56e8fae8cd6278fc4
+Project checks: ok · fingerprint: 3ce82a6658a2753b55e0c52f9914c0b7aab95f3dc7304d2da3ac4659121e0046
 
 ## Project context
 
@@ -13,12 +13,12 @@ Project checks: ok · fingerprint: b89f021d3515184d5edee7c7b4455be7920bd72c53624
 ## Counts
 
 - subjects: 1 · instances: 2 · interfaces: 1
-- verbs: 30 · intents: 1 · stepdefs: 50 · macros: 0
+- verbs: 31 · intents: 1 · stepdefs: 58 · macros: 0
 - diagnostics: 0
 
 ## Project checks
 
-Checked: config, glossaries, step files, stepdefs against the glossary, macros, setup declarations.
+Checked: config, glossaries, step files, stepdefs against the glossary, macros, setup declarations, hooks.clj, expectations.edn (the same project checks `sl run --dry-run` makes).
 Not checked: your features — orient does not read them. `sl run --dry-run` (under Validate / run) is the gate for features.
 
 No diagnostics from these checks.
@@ -43,6 +43,8 @@ No diagnostics from these checks.
 - `sl agent-doc hooks`
 - `sl agent-doc lifecycle`
 - `sl agent-doc exit-codes`
+- `sl agent-doc denials`
+- `sl agent-doc denials-record`
 - `sl agent-doc sieve`
 - `sl agent-doc examples`
 - `sl agent-doc builtins`
