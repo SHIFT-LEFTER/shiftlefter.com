@@ -58,12 +58,12 @@ This page MUST stay at the site root (include_relative resolves against the page
     </figure>
     <figure class="artifact">
       <figcaption>out — the row from the HTML report, as a browser renders it</figcaption>
-      <a href="/assets/homepage/g1-failure/report.html"><img src="/assets/homepage/g1-failure/failure-row.png" alt="The failing scenario's row in the ShiftLefter HTML report: three passed steps, one errored step with the timeout message, the screenshot of the cart page, and the browser console excerpt" width="984" height="750" loading="lazy"></a>
+      <a href="/assets/homepage/g1-failure/report.html"><img src="/assets/homepage/g1-failure/failure-row.png" alt="The failing scenario's row in the ShiftLefter HTML report: three passed steps, one failed step with the timeout message, the screenshot of the cart page, and the browser console excerpt" width="984" height="750" loading="lazy"></a>
     </figure>
     <ul class="callouts">
       <li><strong>Which actor, which thing, which step.</strong> <code>:user/shopper</code>, looking at <code>Cart.items[-1].status</code> — the status of the last cart row — on the fourth step. Not a selector timeout.</li>
       <li><strong>What it expected and what it saw.</strong> <code>'removed'</code> against <code>'in cart'</code>, inside a three-second deadline. The deadline, the interval and the poll count are printed, so nobody has to guess whether it waited long enough.</li>
-      <li><strong>The screenshot and the browser console, attached at the instant of failure.</strong> The console line names the app’s bug: the click landed on item 3, and the app marked <em>Apples</em> removed. The console attaches on the WebDriver backend.</li>
+      <li><strong>The screenshot and the browser console, attached at the instant of failure.</strong> The console line names the app’s bug: the click landed on item 3, and the app marked <em>Apples</em> removed. The console attaches on both browser backends.</li>
     </ul>
     <p>The same failure reaches your CI two more ways — the JUnit case the pipeline widget reads, and the machine-readable record a script reads. One failure, one set of attachments:</p>
     <div class="pair">
@@ -143,12 +143,12 @@ This page MUST stay at the site root (include_relative resolves against the page
       <pre><code>{{ w3_glossary | strip | escape }}</code></pre>
     </figure>
     <p>alice and bob are two instances of one declared subject. Each gets its own browser; nothing is shared unless you say so. The glossary shows the declaration and that the project uses it fourteen times.</p>
-    <p>Subjects are types, with instances, for three reasons. Every line says who is acting and in what context — not <em>I</em>, not <em>the user</em>, not a convention kept in a wiki — so “why is the admin in this scenario?” is answered by the line itself. A browser per instance costs nothing: name a second instance and its session exists, with no context to create and thread through the test body; an environment, or a costume, is assigned to the instance once. And because they are types, the same scenario can later run as someone else and the answers compared — <a href="/#denials">derived denials</a>, under Not yet.</p>
+    <p>Subjects are types, with instances, for three reasons. Every line says who is acting and in what context — not <em>I</em>, not <em>the user</em>, not a convention kept in a wiki — so “why is the admin in this scenario?” is answered by the line itself. A browser per instance costs nothing: name a second instance and its session exists, with no context to create and thread through the test body; an environment, or a costume, is assigned to the instance once. And because they are types, access can be declared by type: say who may reach each page and control you want to test, and ShiftLefter derives every denial and checks each one in a real browser, as each kind of user — <a href="/docs/derived-denials/">derived denials</a>.</p>
     <figure class="artifact">
       <figcaption><code>sl costume list</code> in that project</figcaption>
       <pre><code>{{ w3_costumes | strip | escape }}</code></pre>
     </figure>
-    <p>A costume is a named browser identity an actor wears — a profile, a locale, sometimes an already-signed-in session — declared once, reused, with custody rules. This project has none; the command says how to make one. Costumes are a WebDriver-backend feature today.</p>
+    <p>A costume is a named browser identity an actor wears — a profile, a locale, sometimes an already-signed-in session — declared once, reused, with custody rules. This project has none; the command says how to make one. Costumes work on both browser backends.</p>
     <p class="links"><a href="https://github.com/shift-lefter/shiftlefter/blob/main/docs/multiple-actors.md" target="_blank" rel="noopener">Multiple actors</a> · <a href="/docs/costumes/">Costumes</a></p>
   </section>
 
@@ -218,7 +218,7 @@ This page MUST stay at the site root (include_relative resolves against the page
         <pre><code>{{ g7_bring | strip | escape }}</code></pre>
       </figure>
     </div>
-    <p>An agent-led migration skill is next. Until then the on-ramp is what you see above: parse everything, run nothing, say what typing means.</p>
+    <p>An agent can already help you migrate a suite, working from our docs. A skill for it is on the roadmap before 1.0. Until then the on-ramp is what you see above: parse everything, run nothing, say what typing means.</p>
   </section>
 
   <section class="feature" id="backend">
@@ -233,10 +233,10 @@ This page MUST stay at the site root (include_relative resolves against the page
       </figure>
       <figure class="artifact">
         <figcaption>the one dependency — a <code>deps.edn</code> coordinate, or three jars dropped in <code>sl/lib/</code></figcaption>
-        {% highlight clojure %}{:deps {com.microsoft.playwright/playwright {:mvn/version "1.50.0"}}}{% endhighlight %}
+        {% highlight clojure %}{:deps {com.microsoft.playwright/playwright {:mvn/version "1.65.0"}}}{% endhighlight %}
       </figure>
     </div>
-    <p>The step contract is the same on both: a feature file that runs on one runs on the other, with the same vocabulary, the same planning errors, and the same nested addressing. The two backends do differ — console capture and costumes are WebDriver-only today — and the differences are kept in <a href="https://github.com/shift-lefter/shiftlefter/blob/main/docs/INSTALL-TIERS.md#backend-differences" target="_blank" rel="noopener">one table</a> rather than smoothed over.</p>
+    <p>The step contract is the same on both: a feature file that runs on one runs on the other, with the same vocabulary, the same planning errors, and the same nested addressing. The two backends do differ — a control marked <code>aria-disabled</code> reads as enabled on WebDriver and as disabled on Playwright, for one — and the differences are kept in <a href="https://github.com/shift-lefter/shiftlefter/blob/main/docs/INSTALL-TIERS.md#backend-differences" target="_blank" rel="noopener">one table</a> rather than smoothed over.</p>
     <p class="links"><a href="https://github.com/shift-lefter/shiftlefter/blob/main/docs/INSTALL-TIERS.md#using-playwright" target="_blank" rel="noopener">Using Playwright — the jars, with links</a></p>
   </section>
 

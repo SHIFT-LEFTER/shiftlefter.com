@@ -23,6 +23,8 @@ site root (include_relative resolves against the page).
     <p class="hook">A type checker for your test suite.</p>
     <p class="subhead">Compile errors for end-to-end tests.</p>
     <p class="category">An end-to-end test framework that compiles plain-language scenarios against a vocabulary you declare.</p>
+    {%- comment -%} The one dated slot (sl-vg0k): overwritten at each headline release, never a list. The sentence is the claims ruling's own. {%- endcomment %}
+    <p class="new"><strong>New in 0.5.8</strong> <time datetime="2026-12-07">(December 2026)</time>: <a href="/docs/derived-denials/">derived denials</a>. Declare who may reach each page and control you want to test. ShiftLefter derives every denial and checks each one in a real browser, as each kind of user.</p>
     <p class="pain">Your end-to-end suite fails with a selector timeout, and nobody can tell an app bug from a test bug from a down environment. A green on a down environment is a lie. Steps are regular expressions over strings, so nothing is checked until a browser is open. And the tests your coding agent wrote are one-offs nobody will maintain.</p>
     <p class="thesis">BDD was right that plain-language scenarios are the contract between people and the machine, and wrong that regexes and hand-written glue could hold it up. Agents remove the glue cost. A typed vocabulary removes the rot.</p>
     <p class="credo">Agents write the tests. The vocabulary is yours. The compiler is the referee.</p>
@@ -79,15 +81,15 @@ site root (include_relative resolves against the page).
 {% include home/future.html %}
 
   <ul class="numbers" aria-label="By the numbers">
-    {%- comment -%} Verified values only (amendment A7). Releases: v0.1.0 … v0.5.7
-    = 15 tags, true from the 0.5.7 tag this page ships with; recount at each
+    {%- comment -%} Verified values only (amendment A7). Releases: v0.1.0 … v0.5.8
+    = 16 tags, true from the 0.5.8 tag this page ships with; recount at each
     release. Conformance: test/shiftlefter/gherkin/compliance_test.clj:89,
-    cucumber/gherkin v42.0.1. Verbs: `sl agent-doc builtins` (4 SMS + 26 web).
+    cucumber/gherkin v42.0.1. Verbs: `sl agent-doc builtins` (4 SMS + 27 web).
     Topics: `sl agent-doc --list`. {%- endcomment %}
-    <li><strong>15</strong> tagged releases</li>
+    <li><strong>16</strong> tagged releases</li>
     <li><strong>50 of 50</strong> official Gherkin files parse; <strong>12 of 12</strong> invalid ones rejected</li>
-    <li><strong>30</strong> built-in verbs, web and SMS</li>
-    <li><strong>16</strong> documentation topics inside the jar</li>
+    <li><strong>31</strong> built-in verbs, web and SMS</li>
+    <li><strong>18</strong> documentation topics inside the jar</li>
     <li><strong>1</strong> author</li>
   </ul>
 

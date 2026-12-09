@@ -61,7 +61,7 @@ after any recapture (scripts/homepage/capture.sh). {%- endcomment -%}
 {%- assign deadport_tail = deadport_lines | slice: 5, 10 | join: nl -%}
 {%- assign row_lines = g1_row | split: nl -%}
 {%- comment -%} The failed step, its poll count, the timeout message, the two attachments' kinds, the console line. {%- endcomment -%}
-{%- assign row_mini = row_lines[12] | append: "  " | append: row_lines[13] | append: nl | append: row_lines[15] | append: nl | append: row_lines[17] | append: nl | append: row_lines[18] | append: " · " | append: row_lines[22] | append: nl | append: row_lines[28] -%}
+{%- assign row_mini = row_lines[12] | append: "  " | append: row_lines[13] | append: nl | append: row_lines[15] | append: nl | append: row_lines[18] | append: nl | append: row_lines[19] | append: " · " | append: row_lines[23] | append: nl | append: row_lines[29] -%}
 {%- assign glossary_lines = w3_glossary | split: nl -%}
 {%- assign strictness_line = glossary_lines[4] -%}
 {%- assign topic_sections = g7_topic | split: "## " -%}

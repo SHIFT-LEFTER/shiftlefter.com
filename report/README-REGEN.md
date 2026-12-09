@@ -62,8 +62,12 @@ teaching UX — regenerate it in the same pass, same jar, same corpus.
 #    into ./sl/, which is ALSO the layout-C config dir; that collision is
 #    fine — step 3 drops the config next to the jar.
 mkdir -p /private/tmp/shiftlefter-demo && cd /private/tmp/shiftlefter-demo
-curl -fsSL https://raw.githubusercontent.com/SHIFT-LEFTER/shiftlefter/main/release/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/SHIFT-LEFTER/shiftlefter/main/release/install.sh | bash -s -- --version X.Y.Z --no-write-agents
 sl/sl --version   # must print the tag
+# (--version pins the tag whatever the installer's default has moved to.
+#  The installer also runs `sl init`, which scaffolds sl/shiftlefter.edn,
+#  sl/glossary/ and sl/features/; step 3 overwrites the config and the run
+#  names its own features path, so the scaffold is inert here.)
 # (fallback: unzip -q <dev-repo>/target/shiftlefter-vX.Y.Z.zip — then the
 #  jar lives at shiftlefter-vX.Y.Z/shiftlefter-vX.Y.Z.jar and you still
 #  create sl/ yourself in step 3)
@@ -124,6 +128,8 @@ cp report-planning.html ~/dev/shiftlefter.com/report/planning.html
 # 6. og:image / proof thumbnail (1200x630)
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless \
   --disable-gpu --hide-scrollbars --window-size=1200,630 \
+  --user-data-dir=/private/tmp/shiftlefter-demo/chrome-profile \
+  --virtual-time-budget=5000 \
   --screenshot=report-screenshot.png \
   "file:///private/tmp/shiftlefter-demo/report.html"
 cp report-screenshot.png ~/dev/shiftlefter.com/report-screenshot.png

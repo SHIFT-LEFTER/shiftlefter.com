@@ -6,7 +6,7 @@ kind: Architecture
 permalink: /docs/architecture/repl-lifetimes/
 source: docs/architecture/repl-lifetimes.md
 source_url: https://github.com/shift-lefter/shiftlefter/blob/main/docs/architecture/repl-lifetimes.md
-synced_from: d6e8ac59
+synced_from: 30795d4b
 ---
 {% raw %}
 
@@ -110,14 +110,15 @@ Placement notes:
   `:dead`; `connect-costume!` relaunched from the persisted profiles.
   The user-visible durability promise holds — its mechanism is the disk
   layer, not the process.
-- **The chromedriver custody answer (sl-34fu):** each costume owns at
-  most one live driver, held in the `live-drivers` registry
-  (`costume.clj:157`). `adopt-driver!` (`:160`) replaces-and-reaps on
-  every `connect-costume!` (`:384`, `:410`) and every auto-reconnect
-  (`:223`, `:241`); `destroy-costume!` reaps and forgets (`:522/:528`).
-  The measured leak (+1 chromedriver per connect, 11 live at peak) is
-  closed by construction. `relaunch-costume!` spawns no driver and
-  never touches the registry (`:447-449`).
+- **The chromedriver custody answer (sl-34fu), generalized by sl-3j7c:**
+  each costume owns at most one live WEARER — a WebDriver session with its
+  chromedriver, or a Playwright CDP connection — held in the
+  `live-wearers` registry (`costume.clj`). `adopt-wearer!` replaces-and-
+  releases on every `connect-costume!` and every auto-reconnect (both go
+  through one `wear!`); `destroy-costume!` and `close-costume!` release
+  and forget. The measured leak (+1 chromedriver per connect, 11 live at
+  peak) is closed by construction. `launch-costume!` (relaunch until
+  sl-3j7c) spawns no driver and never touches the registry.
 - **The sieve dev server's driver** is the map's one deliberately odd
   citizen: a raw `eta/chrome` (`sieve/server.clj:293-300`) held by a
   top-level `def` in `dev/user.clj:57` that auto-starts at REPL boot

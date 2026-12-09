@@ -6,7 +6,7 @@
    :scenario/name "Removing the last item marks that item removed",
    :scenario/id #uuid "00000000-0000-0000-0000-000000000000",
    :location
-   {:ns shiftlefter.stepdefs.browser, :file "shiftlefter/stepdefs/browser.clj", :line 950},
+   {:ns shiftlefter.stepdefs.browser, :file "shiftlefter/stepdefs/browser.clj", :line 1393},
    :error
    {:type :step/exception,
     :message
@@ -26,7 +26,10 @@
       {:type :browser/assertion-failed,
        :expected "removed",
        :actual "in cart",
-       :locator "Cart.items[-1].status"}}}},
+       :locator "Cart.items[-1].status",
+       :error/class :assertion}},
+     :error/class :assertion},
+    :error/class :assertion},
    :attachments
    [#:attachment{:kind :screenshot,
                  :source :capture-policy,
@@ -36,7 +39,7 @@
                  :path
                  "attachments/removing-the-last-item-marks-that-item-removed/failure-screenshot-web-shopper.png",
                  :media-type "image/png",
-                 :bytes <bytes>}],
+                 :bytes 29858}],
    :poll-counts {:attempts 27, :answered 0, :threw 27, :observation-throws 0}}],
  :attachments
  [{:scenario/name "Removing the last item marks that item removed",
@@ -44,7 +47,7 @@
    :attachments
    [#:attachment{:path
                  "attachments/removing-the-last-item-marks-that-item-removed/console-web-shopper.log",
-                 :bytes <bytes>,
+                 :bytes 199,
                  :interface :web,
                  :source :capture-policy,
                  :excerpt
@@ -65,4 +68,4 @@
                    :path
                    "attachments/removing-the-last-item-marks-that-item-removed/failure-screenshot-web-shopper.png",
                    :media-type "image/png",
-                   :bytes <bytes>}]}]}]}
+                   :bytes 29858}]}]}]}

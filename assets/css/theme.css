@@ -166,6 +166,8 @@ pre .gh, pre .gu { color:var(--soft); font-weight:700; }
 .hero .hook { font-family:var(--sans); font-size:2rem; font-weight:800; letter-spacing:-.02em; line-height:1.1; margin:.2rem 0 .3rem; }
 .hero .subhead { font-size:1.35rem; font-style:italic; margin:0 0 1.2rem; }
 .hero .category { font-family:var(--sans); font-size:.9rem; color:var(--soft); border-top:1px solid var(--rule); padding-top:.8rem; margin:0 0 1.2rem; }
+.hero .new { font-family:var(--sans); font-size:.9rem; margin:0 0 1.2rem; }
+.hero .new strong { color:var(--accent); }
 .hero .pain { font-size:1.08rem; }
 .hero .thesis { font-size:1.08rem; }
 .hero .heal { color:var(--accent); }
