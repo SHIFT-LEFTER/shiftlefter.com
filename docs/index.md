@@ -17,6 +17,8 @@ permalink: /docs/
     <li><a href="/docs/hooks/">Hooks — and when not to use them</a><span>Scenario lifecycle hooks named in the feature file, stamped in the run's evidence — and the ladder of things to reach for before them.</span></li>
     <li><a href="/docs/extending-vocabulary/">Add domain language</a><span>Your own domain language comes from data you author — glossaries, macros, intents — not step code; declaring vocabulary types it without giving it behavior.</span></li>
     <li><a href="/docs/ci/">Running ShiftLefter in CI</a><span>Exit codes, JUnit XML, tag filtering, parallelism, and the cold/warm paths as a pipeline sees them.</span></li>
+    <li><a href="/docs/derived-denials/">Derived denials</a><span>Declare who may reach each page and control you want to test. ShiftLefter derives every denial and checks each one in a real browser, as each kind of user. What you declare, how to read the result, and what it does and does not show.</span></li>
+    <li><a href="/docs/derived-denials-details/">Derived denials details</a><span>The exact rules behind that page: the declaration file, what is derived, the patterns and limits of the result, and testing ownership by hand.</span></li>
   </ul>
 
   <h2>Architecture</h2>
@@ -30,6 +32,8 @@ permalink: /docs/
     <li><a href="/docs/architecture/repl-lifetimes/">REPL Custody &amp; Lifetimes</a><span>Who owns what in the REPL and the daemon, and how long each thing lives.</span></li>
     <li><a href="/docs/architecture/exit-codes/">Exit Codes</a><span>The ladder: five codes, the axis that orders them, and the error-class contract that keeps a green honest.</span></li>
   </ul>
+
+  <p class="note">A path in these pages such as <code>examples/09-derived-denials</code> or <code>docs/INSTALL-TIERS.md</code> is a path in the <a href="https://github.com/shift-lefter/shiftlefter">repository</a>. The examples and the rest of the docs live there; they are not inside the jar.</p>
 
   <p class="note">Not here on purpose: the generated API reference and the agent-facing doctrine topics — those live in the repository and travel with each release.</p>
 </article>
